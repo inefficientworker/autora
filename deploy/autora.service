@@ -1,0 +1,24 @@
+[Unit]
+Description=Autora - Oracle Cloud Scheduled Instance Launcher Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=autora
+Group=autora
+WorkingDirectory=/var/lib/autora
+ExecStart=/usr/local/bin/autora -config /etc/autora/config.json
+Restart=on-failure
+RestartSec=5s
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/autora
+ReadOnlyPaths=/etc/autora
+
+[Install]
+WantedBy=multi-user.target
